@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Código Matero</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <!-- HEADER: navegación principal y acceso al carrito -->
+    <header class="header">
+        <div class="logo">Código Matero</div>
+
+        <nav class="nav">
+            <a href="#inicio">Inicio</a>
+            <a href="#catalogo">Catálogo</a>
+            <a href="#ofertas">Ofertas</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+
+        <div class="acciones-header">
+            <details class="menu-accesos-header">
+                <summary>
+                    <span class="icono-cuenta">👤</span>
+                    Cuenta
+                    <span class="flecha-menu">▾</span>
+                </summary>
+
+                <div class="opciones-accesos-header">
+                    <button type="button" id="abrirPedidos">
+                        <span class="opcion-icono">📦</span>
+
+                        <span>
+                            <strong>Mis pedidos</strong>
+                            <small>Consultar pedidos guardados</small>
+                        </span>
+                    </button>
+
+                    <button type="button" id="abrirAdmin">
+                        <span class="opcion-icono">🔐</span>
+
+                        <span>
+                            <strong>Administrador</strong>
+                            <small>Acceso privado del negocio</small>
+                        </span>
+                    </button>
+                </div>
+            </details>
+
+            <button class="btn-carrito" id="abrirCarrito">
+                🛒 Carrito <span id="contadorCarrito">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO: primera sección visible de la página -->
+        <section id="inicio" class="hero">
+            <div class="hero-texto">
+                <p class="etiqueta">Yerbas seleccionadas</p>
+                <h1>Más que un mate, un estilo de vida</h1>
+                <p>
+                    Descubrí yerbas premium, productos materos y accesorios pensados para disfrutar cada cebada.
+                </p>
+                <div class="hero-acciones">
+                    <a href="#catalogo" class="boton">Ver catálogo</a>
+                    <a href="#contacto" class="boton-secundario">Consultar disponibilidad</a>
+                </div>
+
+                <div class="hero-destacados" aria-label="Beneficios de Código Matero">
+                    <span>Yerbas seleccionadas</span>
+                    <span>Stock actualizado</span>
+                    <span>Pedidos por WhatsApp</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATÁLOGO: buscador, filtros y productos cargados desde JavaScript -->
+        <section id="catalogo" class="seccion">
+            <h2>Catálogo de productos</h2>
+            <p class="descripcion">Buscá tu producto favorito o filtrá por categoría.</p>
+
+            <div class="controles">
+                <input type="text" id="buscador" placeholder="Buscar producto..." />
+
+                <select id="filtroCategoria">
+                    <option value="todos">Todos</option>
+                    <option value="yerba">Yerbas</option>
+                    <option value="mate">Mates</option>
+                    <option value="accesorio">Accesorios</option>
+                </select>
+            </div>
+
+            <div id="contenedorProductos" class="productos">
+                <!-- Los productos se cargan desde JavaScript -->
+            </div>
+        </section>
+
+        <!-- OFERTAS: combos y promociones cargadas desde JavaScript -->
+        <section id="ofertas" class="seccion ofertas">
+            <div class="ofertas-encabezado">
+                <p class="etiqueta">Promociones especiales</p>
+                <h2>Ofertas y combos materos</h2>
+                <p class="descripcion">
+                    Aprovechá combos pensados para regalar, compartir o renovar tu kit matero.
+                </p>
+            </div>
+
+            <div id="contenedorOfertas" class="ofertas-grid">
+                <!-- Las ofertas se cargan desde JavaScript -->
+            </div>
+        </section>
+
+        <!-- CONTACTO: WhatsApp, redes, ubicación y formulario rápido -->
+        <section id="contacto" class="seccion contacto">
+            <div class="contacto-encabezado">
+                <p class="etiqueta">Atención personalizada</p>
+                <h2>Contacto, redes y ubicación</h2>
+                <p class="descripcion">
+                    Escribinos para consultar disponibilidad, coordinar una compra o conocer más sobre nuestros
+                    productos materos.
+                </p>
+            </div>
+
+            <div class="contacto-grid">
+                <div class="contacto-info">
+                    <article class="contacto-card">
+                        <div class="contacto-icono">📱</div>
+                        <div>
+                            <h3>WhatsApp</h3>
+                            <p>Consultas, pedidos y coordinación de entregas.</p>
+                            <a href="https://wa.me/5493388673217" target="_blank" rel="noopener noreferrer">
+                                Escribir por WhatsApp
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="contacto-card">
+                        <div class="contacto-icono">📸</div>
+                        <div>
+                            <h3>Instagram</h3>
+                            <p>Seguinos para ver novedades, ingresos y ofertas.</p>
+                            <a href="https://www.instagram.com/codigo.matero" target="_blank" rel="noopener noreferrer">
+                                Ir a Instagram
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="contacto-card">
+                        <div class="contacto-icono">📍</div>
+                        <div>
+                            <h3>Ubicación</h3>
+                            <p>Coordinamos entregas y puntos de encuentro.</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Parana" target="_blank"
+                                rel="noopener noreferrer">
+                                Ver ubicación
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="contacto-card">
+                        <div class="contacto-icono">🕒</div>
+                        <div>
+                            <h3>Horarios</h3>
+                            <p>Lunes a sábado de 9:00 a 20:00 hs.</p>
+                            <span class="contacto-detalle">Domingos con coordinación previa.</span>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="contacto-formulario-contenedor">
+                    <h3>Enviar consulta rápida</h3>
+                    <p>
+                        Completá el formulario y se abrirá WhatsApp con tu mensaje listo para enviar.
+                    </p>
+
+                    <form id="formularioContacto" class="formulario-contacto">
+                        <div class="campo-formulario">
+                            <label for="nombreContacto">Nombre</label>
+                            <input type="text" id="nombreContacto" placeholder="Tu nombre">
+                        </div>
+
+                        <div class="campo-formulario">
+                            <label for="mensajeContacto">Mensaje</label>
+                            <textarea id="mensajeContacto" rows="5"
+                                placeholder="Hola, quisiera consultar por..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-enviar-contacto">
+                            Enviar consulta por WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="mapa-contenedor">
+                <iframe src="https://www.google.com/maps?q=Parana&output=embed" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- CARRITO LATERAL: se abre con el botón del header -->
+    <div class="overlay-carrito" id="overlayCarrito"></div>
+
+    <aside class="carrito" id="carrito">
+        <div class="carrito-header">
+            <h2>Tu carrito</h2>
+            <button id="cerrarCarrito">✕</button>
+        </div>
+
+        <div id="listaCarrito" class="lista-carrito">
+            <!-- Productos del carrito -->
+        </div>
+
+        <div class="carrito-footer">
+            <p>Total: <strong id="totalCarrito">$0</strong></p>
+
+            <button class="btn-vaciar" id="vaciarCarrito">Vaciar carrito</button>
+            <button class="btn-finalizar" id="finalizarCompra">Finalizar compra</button>
+        </div>
+    </aside>
+
+    <!-- CHECKOUT: formulario final antes de enviar el pedido por WhatsApp -->
+    <div class="overlay-checkout" id="overlayCheckout"></div>
+
+    <section class="checkout" id="checkout">
+        <div class="checkout-contenido">
+            <div class="checkout-header">
+                <div>
+                    <p class="etiqueta">Finalizar compra</p>
+                    <h2>Datos del pedido</h2>
+                </div>
+
+                <button id="cerrarCheckout" class="btn-cerrar-checkout">✕</button>
+            </div>
+
+            <div class="checkout-grid">
+                <form id="formularioCheckout" class="formulario-checkout">
+                    <div class="campo-formulario">
+                        <label for="nombreCheckout">Nombre completo</label>
+                        <input type="text" id="nombreCheckout" placeholder="Ej: Juan Pérez">
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="telefonoCheckout">Teléfono</label>
+                        <input type="tel" id="telefonoCheckout" placeholder="Ej: 343...">
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="entregaCheckout">Forma de entrega</label>
+                        <select id="entregaCheckout">
+                            <option value="retiro">Retiro / punto de encuentro</option>
+                            <option value="coordinar">Coordinar por WhatsApp</option>
+                        </select>
+                    </div>
+
+                    <!--
+                        Campo reservado para una futura opción de envío a domicilio.
+                        Hoy no se muestra porque el negocio trabaja con retiro/punto de encuentro
+                        o coordinación directa por WhatsApp.
+                    -->
+
+                    <div class="campo-formulario">
+                        <label for="pagoCheckout">Método de pago</label>
+                        <select id="pagoCheckout">
+                            <option value="Efectivo">Efectivo</option>
+                            <option value="Transferencia">Transferencia</option>
+                            <option value="Mercado Pago">Mercado Pago</option>
+                            <option value="A coordinar">A coordinar</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="comentarioCheckout">Comentario adicional</label>
+                        <textarea id="comentarioCheckout" rows="3"
+                            placeholder="Ej: horario preferido, aclaraciones, referencias..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-confirmar-pedido">
+                        Confirmar pedido por WhatsApp
+                    </button>
+                </form>
+
+                <div class="resumen-checkout">
+                    <h3>Resumen del pedido</h3>
+
+                    <div id="resumenCheckoutItems" class="resumen-checkout-items">
+                        <!-- Se carga desde JavaScript -->
+                    </div>
+
+                    <div class="resumen-checkout-total">
+                        <span>Total</span>
+                        <strong id="totalCheckout">$0</strong>
+                    </div>
+
+                    <p class="checkout-aviso">
+                        El pedido se enviará por WhatsApp. El pago se coordina manualmente por ahora.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACCESO A PEDIDOS LOCALES: pide teléfono antes de mostrar historial -->
+    <div class="overlay-pedidos" id="overlayAccesoPedidos"></div>
+
+    <section class="panel-pedidos" id="panelAccesoPedidos">
+        <div class="panel-pedidos-contenido">
+            <div class="panel-pedidos-header">
+                <div>
+                    <p class="etiqueta">Consulta de pedidos</p>
+                    <h2>Ver mis pedidos</h2>
+                </div>
+
+                <button id="cerrarAccesoPedidos" class="btn-cerrar-pedidos">✕</button>
+            </div>
+
+            <p class="descripcion">
+                Ingresá el teléfono que usaste al hacer el pedido. 
+                Así mostramos solo los pedidos asociados a ese número en este navegador.
+            </p>
+
+            <form id="formularioAccesoPedidos" class="formulario-login-admin">
+                <div class="campo-formulario">
+                    <label for="telefonoAccesoPedidos">Teléfono</label>
+                    <input 
+                        type="tel" 
+                        id="telefonoAccesoPedidos" 
+                        placeholder="Ej: 343..."
+                        autocomplete="tel"
+                    >
+                </div>
+
+                <button type="submit" class="btn-confirmar-pedido">
+                    Consultar pedidos
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- HISTORIAL LOCAL: pedidos guardados en este navegador -->
+    <div class="overlay-pedidos" id="overlayPedidos"></div>
+
+    <section class="panel-pedidos" id="panelPedidos">
+        <div class="panel-pedidos-contenido">
+            <div class="panel-pedidos-header">
+                <div>
+                    <p class="etiqueta">Historial local</p>
+                    <h2>Pedidos guardados</h2>
+                </div>
+
+                <button id="cerrarPedidos" class="btn-cerrar-pedidos">✕</button>
+            </div>
+
+            <div id="listaPedidosGuardados" class="lista-pedidos">
+                <!-- Los pedidos se cargan desde JavaScript -->
+            </div>
+
+            <div class="panel-pedidos-acciones">
+                <button id="vaciarPedidosGuardados" class="btn-vaciar-pedidos">
+                    Vaciar historial de pedidos
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOGIN ADMIN: acceso privado para ver pedidos reales y gestionar stock -->
+    <div class="overlay-pedidos" id="overlayAdminLogin"></div>
+
+    <section class="panel-pedidos" id="panelLoginAdmin">
+        <div class="panel-pedidos-contenido">
+            <div class="panel-pedidos-header">
+                <div>
+                    <p class="etiqueta">Acceso privado</p>
+                    <h2>Panel administrador</h2>
+                    <p class="descripcion">
+                        Acceso reservado para el administrador. Desde este panel se pueden ver pedidos reales,
+                        cambiar estados y gestionar productos, ofertas y stock.
+                    </p>
+                </div>
+
+                <button id="cerrarLoginAdmin" class="btn-cerrar-pedidos">✕</button>
+            </div>
+
+            <form id="formularioLoginAdmin" class="formulario-login-admin">
+                <div class="campo-formulario">
+                    <label for="emailAdmin">Email</label>
+                    <input 
+                        type="email" 
+                        id="emailAdmin" 
+                        placeholder="tuemail@gmail.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="passwordAdmin">Contraseña</label>
+                    <input 
+                        type="password" 
+                        id="passwordAdmin" 
+                        placeholder="Tu contraseña"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn-confirmar-pedido">
+                    Iniciar sesión
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- PANEL ADMIN DE PEDIDOS: pedidos reales guardados en Supabase -->
+    <div class="overlay-pedidos" id="overlayPedidosAdmin"></div>
+
+    <section class="panel-pedidos" id="panelPedidosAdmin">
+        <div class="panel-pedidos-contenido">
+            <div class="panel-pedidos-header">
+                <div>
+                    <p class="etiqueta">Pedidos reales</p>
+                    <h2>Pedidos de Supabase</h2>
+                </div>
+
+                <button id="cerrarPedidosAdmin" class="btn-cerrar-pedidos">✕</button>
+            </div>
+
+            <div class="panel-admin-toolbar">
+                <button id="abrirGestionProductos" class="btn-admin-toolbar btn-admin-gestion">
+                    Gestionar productos y stock
+                </button>
+
+                <button id="refrescarPedidosAdmin" class="btn-admin-toolbar">
+                    Actualizar pedidos
+                </button>
+
+                <button id="cerrarSesionAdmin" class="btn-admin-toolbar btn-admin-salir">
+                    Cerrar sesión
+                </button>
+            </div>
+
+            <div id="listaPedidosAdmin" class="lista-pedidos">
+                <!-- Los pedidos reales se cargan desde Supabase -->
+            </div>
+        </div>
+    </section>
+
+    <!-- PANEL ADMIN DE CATÁLOGO: edición de precios, stock y visibilidad -->
+    <div class="overlay-pedidos" id="overlayGestionCatalogo"></div>
+
+    <section class="panel-pedidos" id="panelGestionCatalogo">
+        <div class="panel-pedidos-contenido">
+            <div class="panel-pedidos-header">
+                <div>
+                    <p class="etiqueta">Administración</p>
+                    <h2>Productos, ofertas y stock</h2>
+                </div>
+
+                <button id="cerrarGestionCatalogo" class="btn-cerrar-pedidos">✕</button>
+            </div>
+            
+            <div class="gestion-nuevo-toolbar">
+                <button id="abrirFormularioNuevoProducto" class="btn-vaciar-pedidos">
+                    Crear nuevo producto
+                </button>
+
+                <button id="abrirFormularioNuevaOferta" class="btn-vaciar-pedidos">
+                    Crear nueva oferta/combo
+                </button>
+            </div>
+
+            <div id="formularioNuevoCatalogo" class="formulario-nuevo-catalogo oculto">
+                <!-- El formulario se carga desde JavaScript -->
+            </div>
+
+            <div id="listaGestionCatalogo" class="lista-gestion-catalogo">
+                <!-- Productos y ofertas se cargan desde JavaScript -->
+            </div>
+
+            <div class="panel-pedidos-acciones">
+                <button id="refrescarGestionCatalogo" class="btn-vaciar-pedidos">
+                    Actualizar catálogo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER: accesos administrativos temporales y cierre de página -->
+    <footer class="footer">
+        <p>© 2026 Código Matero - Todos los derechos reservados</p>
+    </footer>
+
+    <!-- Scripts: el orden importa. Primero Supabase, luego datos, conexión y lógica. -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="data.js"></script>
+    <script src="supabase.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
